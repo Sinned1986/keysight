@@ -62,8 +62,19 @@ your real keys.
 
 ## Build
 
+The optional [SoundFont synthesizer](docs/SYNTHESIZER.md) is a native library that isn't included
+in the repository, and the export fails while it's missing. Either build it first, or leave it out
+by renaming its extension file (undo this by renaming it back):
+
+```bash
+mv step2-leren/addons/keysight_synth/keysight_synth.gdextension{,.off}
+```
+
+Then build KeySight:
+
 ```bash
 cd step2-leren
+mkdir -p build/frame-arm64                         # Godot doesn't create the export folder
 godot --headless --path . --import
 godot --headless --path . -- --selftest            # MIDI parsing, calibration maths, scoring
 godot --path . -- --demo --song 3 --nowait           # desktop demo that plays by itself
